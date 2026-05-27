@@ -1,0 +1,12 @@
+{
+  "name": "kumomta",
+  "settings": {
+    "Lua.workspace.library": {
+      "action": "add",
+      "default": []
+    }
+  },
+  "words": [
+    "kumomta"
+  ]
+}

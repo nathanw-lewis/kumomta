@@ -65,3 +65,79 @@ function dostuff(things)
   print(things)
 end
 ```
+
+## Editor support
+
+KumoMTA ships LuaCATS type stubs for the full Lua API in the `lua-types-addon/`
+directory of the repository. Pointing your Lua language server at them gives
+autocomplete, hover documentation, and type warnings as you write KumoMTA
+configs.
+
+### VS Code
+
+Install the [Lua extension](https://marketplace.visualstudio.com/items?itemName=sumneko.lua)
+by sumneko, then add the following to `.vscode/settings.json` in your project
+(replace the path with the absolute path to your KumoMTA checkout):
+
+```json
+{
+  "Lua.workspace.library": ["/path/to/kumomta/lua-types-addon/library"]
+}
+```
+
+Or add it to your user `settings.json` for a global install.
+
+### Neovim (lspconfig)
+
+```lua
+require('lspconfig').lua_ls.setup {
+  settings = {
+    Lua = {
+      workspace = {
+        library = { "/path/to/kumomta/lua-types-addon/library" }
+      }
+    }
+  }
+}
+```
+
+### IntelliJ (EmmyLua)
+
+Install the **EmmyLua Analyzer Rust** plugin (by CppCXY) for best LuaCATS
+compatibility. The original EmmyLua plugin (by tangzx) also works but may
+surface `local M` as a spurious completion for module stubs.
+
+IntelliJ doesn't read `Lua.workspace.library`; attach the stubs as a source
+root instead.
+
+**Option A — Sources Root (simplest):** right-click `lua-types-addon/library/`
+in the Project view → **Mark Directory As → Sources Root**. If the directory is
+outside your project, go to File → Project Structure → Modules → Add Content
+Root, then mark `library/` as Sources Root there.
+
+**Option B — `.emmyrc.json` (portable):** create this file at your project root:
+
+```json
+{
+  "workspace": {
+    "library": ["/abs/path/to/kumomta/lua-types-addon/library"]
+  }
+}
+```
+
+EmmyLua Analyzer Rust picks up `workspace.library`; the older plugin requires
+Option A.
+
+### Other editors
+
+Point your lua-language-server instance at the `library/` subdirectory using
+the `Lua.workspace.library` setting.
+
+### Regenerating
+
+If you are working from a KumoMTA source checkout and have updated the
+reference docs, regenerate the stubs with:
+
+```bash
+cargo run -p lua-stubgen
+```

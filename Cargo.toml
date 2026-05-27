@@ -5,6 +5,7 @@ members = [
   "crates/domain-map",
   "crates/integration-tests",
   "crates/jsonschematodocs",
+  "crates/lua-stubgen",
   "crates/kcli",
   "crates/kumo-address",
   "crates/kumo-api-client",

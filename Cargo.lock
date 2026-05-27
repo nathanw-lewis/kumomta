@@ -4447,6 +4447,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "lua-stubgen"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "serde_json",
+ "walkdir",
+]
+
+[[package]]
 name = "luajit-src"
 version = "210.6.6+707c12b"
 source = "registry+https://github.com/rust-lang/crates.io-index"
